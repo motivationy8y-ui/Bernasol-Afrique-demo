@@ -1,0 +1,1367 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151a16">
+  <meta name="description" content="Aperçu démo interactif de refonte pour Bernasol Afrique — Ngaparou, Petite Côte, Sénégal.">
+  <meta property="og:title" content="Bernasol Afrique — Studio Démo Interactif">
+  <meta property="og:description" content="Aperçu interactif d'une proposition de site web pour Bernasol Afrique.">
+  <title>Bernasol Afrique — Studio Démo Interactif</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:#f4efe6;
+      --paper:#fffdf8;
+      --ink:#151a16;
+      --forest:#1b4d3e;
+      --gold:#c6973f;
+      --gold-soft:#d9ad54;
+      --muted:#5c6359;
+      --line:#ded7c8;
+      --motion-dur:.45s;
+      --motion-y:14px;
+      --motion-hover:-4px;
+      --serif:'Playfair Display',Georgia,serif;
+      --sans:'DM Sans',Arial,sans-serif;
+    }
+
+    * { box-sizing:border-box; }
+
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:90px;
+    }
+
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:var(--sans);
+      line-height:1.55;
+    }
+
+    a { color:inherit;text-decoration:none; }
+    button,input,select { font:inherit; }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline:3px solid var(--gold);
+      outline-offset:3px;
+    }
+
+    .browser-bar {
+      position:sticky;
+      top:0;
+      z-index:40;
+      background:#101410;
+      color:#efe0bd;
+      padding:10px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      border-bottom:1px solid rgba(255,255,255,.1);
+    }
+
+    .demo-tag {
+      font-size:.74rem;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .dot {
+      width:9px;
+      height:9px;
+      border-radius:50%;
+      background:var(--gold);
+      display:inline-block;
+      flex-shrink:0;
+    }
+
+    .bar-actions {
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:10px 16px;
+      border-radius:10px;
+      border:1px solid transparent;
+      font-weight:700;
+      font-size:.82rem;
+      cursor:pointer;
+      transition:
+        transform var(--motion-dur) ease,
+        background .2s ease,
+        border-color .2s ease;
+    }
+
+    .btn:active { transform:scale(.98); }
+
+    .btn-gold {
+      background:var(--gold);
+      color:#141713;
+    }
+
+    .btn-gold:hover {
+      background:var(--gold-soft);
+      transform:translateY(calc(var(--motion-hover) * .4));
+    }
+
+    .btn-forest {
+      background:var(--forest);
+      color:#fff;
+    }
+
+    .btn-forest:hover { filter:brightness(1.08); }
+
+    .btn-ghost {
+      background:#ece6da;
+      color:var(--ink);
+      border-color:var(--line);
+    }
+
+    .btn-dark-outline {
+      background:transparent;
+      color:#fff;
+      border-color:rgba(255,255,255,.35);
+    }
+
+    .studio-layout {
+      max-width:1440px;
+      margin:18px auto 48px;
+      padding:0 18px;
+      display:grid;
+      grid-template-columns:310px 1fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    .sidebar {
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px;
+      position:sticky;
+      top:78px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      box-shadow:0 10px 28px rgba(0,0,0,.04);
+    }
+
+    .sidebar h2 {
+      margin:0;
+      font-size:.78rem;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      color:var(--forest);
+    }
+
+    .field {
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+    }
+
+    .field label {
+      font-size:.78rem;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .field input,
+    .field select {
+      width:100%;
+      padding:9px 11px;
+      border-radius:9px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--ink);
+      outline:none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color:var(--gold);
+    }
+
+    .row2 {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    .range-wrap {
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .range-wrap input[type="range"] {
+      flex:1;
+      accent-color:var(--forest);
+    }
+
+    .checklist {
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      font-size:.8rem;
+      color:var(--ink);
+    }
+
+    .checklist li::before {
+      content:"✓ ";
+      color:var(--forest);
+      font-weight:700;
+    }
+
+    .site-frame {
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 16px 40px rgba(0,0,0,.07);
+      min-width:0;
+    }
+
+    .top-contact {
+      background:#151a16;
+      color:#d6d2c6;
+      font-size:.75rem;
+      padding:8px 24px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    header.site-nav {
+      background:var(--paper);
+      border-bottom:1px solid var(--line);
+      padding:14px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .logo-badge {
+      width:44px;
+      height:44px;
+      border-radius:12px;
+      background:var(--forest);
+      color:var(--gold);
+      display:grid;
+      place-items:center;
+      font-family:var(--serif);
+      font-weight:700;
+      font-size:1.15rem;
+      flex-shrink:0;
+    }
+
+    .brand strong {
+      font-family:var(--serif);
+      font-size:1.12rem;
+      display:block;
+      line-height:1.1;
+    }
+
+    .brand small {
+      font-size:.66rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+      font-size:.84rem;
+    }
+
+    .nav-links a:hover { color:var(--forest); }
+
+    .hero {
+      background:linear-gradient(125deg,var(--ink) 0%,var(--forest) 100%);
+      color:#fff;
+      padding:48px 32px;
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .pill {
+      display:inline-block;
+      padding:5px 12px;
+      border-radius:999px;
+      background:rgba(198,151,63,.18);
+      border:1px solid rgba(198,151,63,.5);
+      color:#f2d699;
+      font-size:.72rem;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .hero h1 {
+      font-family:var(--serif);
+      font-size:clamp(2rem,3.6vw,3.1rem);
+      line-height:1.08;
+      font-weight:500;
+      margin:14px 0;
+    }
+
+    .hero p {
+      margin:0 0 22px;
+      color:#e3e7e1;
+      font-size:.96rem;
+    }
+
+    .hero-actions {
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .visual-card {
+      background:#fff;
+      color:var(--ink);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 14px 30px rgba(0,0,0,.22);
+    }
+
+    .visual-card .img-slot {
+      min-height:220px;
+      background:
+        linear-gradient(180deg,rgba(21,26,22,.02),rgba(21,26,22,.72)),
+        url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=85')
+        center/cover no-repeat,
+        linear-gradient(135deg,#2b5e4d,#c6973f);
+      display:flex;
+      align-items:flex-end;
+      padding:16px;
+      color:#fff;
+      font-size:.82rem;
+      font-weight:600;
+    }
+
+    .visual-card .caption {
+      padding:14px 16px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      font-size:.82rem;
+      flex-wrap:wrap;
+    }
+
+    .kpis {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      padding:20px 32px;
+      background:#faf6ee;
+      border-bottom:1px solid var(--line);
+    }
+
+    .kpi {
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:14px;
+      text-align:center;
+    }
+
+    .kpi .num {
+      font-family:var(--serif);
+      font-size:1.75rem;
+      font-weight:700;
+      color:var(--forest);
+    }
+
+    .kpi .lbl {
+      font-size:.78rem;
+      color:var(--muted);
+    }
+
+    .sec { padding:38px 32px; }
+
+    .sec-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .sec-head h2 {
+      font-family:var(--serif);
+      font-size:clamp(1.5rem,2.6vw,2.15rem);
+      font-weight:500;
+      margin:6px 0 0;
+    }
+
+    .tabs {
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+
+    .tab {
+      padding:8px 14px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      cursor:pointer;
+      font-size:.82rem;
+      font-weight:600;
+    }
+
+    .tab.active {
+      background:var(--forest);
+      color:#fff;
+      border-color:var(--forest);
+    }
+
+    .cards {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+
+    .card {
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:18px;
+      transition:
+        transform var(--motion-dur) ease,
+        box-shadow var(--motion-dur) ease;
+    }
+
+    .card:hover {
+      transform:translateY(var(--motion-hover));
+      box-shadow:0 12px 24px rgba(0,0,0,.06);
+    }
+
+    .card h3 {
+      margin:0 0 6px;
+      color:var(--forest);
+      font-size:1.02rem;
+    }
+
+    .card p {
+      margin:0;
+      color:var(--muted);
+      font-size:.88rem;
+    }
+
+    .sim-box {
+      background:#faf6ee;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:24px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+    }
+
+    .sim-box .field + .field { margin-top:12px; }
+
+    .msg-card {
+      background:var(--ink);
+      color:#f4efe6;
+      border-radius:14px;
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:14px;
+      min-width:0;
+    }
+
+    .msg-card pre {
+      margin:0;
+      white-space:pre-wrap;
+      overflow-wrap:anywhere;
+      font-family:inherit;
+      font-size:.9rem;
+      line-height:1.6;
+      color:#eadcb8;
+    }
+
+    .anim-fade {
+      animation:fadeUp var(--motion-dur) ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity:0;
+        transform:translateY(var(--motion-y));
+      }
+      to {
+        opacity:1;
+        transform:none;
+      }
+    }
+
+    .site-foot {
+      background:#101410;
+      color:#c9cec7;
+      padding:20px 32px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      font-size:.82rem;
+    }
+
+    .toast {
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      z-index:60;
+      background:var(--ink);
+      color:#fff;
+      border:1px solid var(--gold);
+      padding:10px 16px;
+      border-radius:10px;
+      font-size:.84rem;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(8px);
+      transition:.25s ease;
+      max-width:min(90vw,420px);
+    }
+
+    .toast.show {
+      opacity:1;
+      transform:none;
+    }
+
+    .mobile-controls-toggle { display:none; }
+
+    @media (max-width:1100px) {
+      .studio-layout {
+        grid-template-columns:1fr;
+      }
+
+      .sidebar {
+        position:static;
+      }
+
+      .hero {
+        grid-template-columns:1fr 1fr;
+      }
+
+      .cards {
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media (max-width:760px) {
+      .studio-layout {
+        margin:12px auto 30px;
+        padding:0 10px;
+        gap:12px;
+      }
+
+      .browser-bar {
+        padding:10px 12px;
+      }
+
+      .demo-tag { font-size:.68rem; }
+
+      .bar-actions {
+        width:100%;
+      }
+
+      .bar-actions .btn {
+        flex:1;
+        padding:9px 10px;
+        font-size:.75rem;
+      }
+
+      .mobile-controls-toggle { display:inline-flex; }
+
+      .sidebar.mobile-hidden { display:none; }
+
+      .hero {
+        grid-template-columns:1fr;
+        padding:34px 22px;
+      }
+
+      .hero h1 { font-size:2.2rem; }
+
+      .kpis {
+        grid-template-columns:repeat(2,1fr);
+        padding:16px;
+      }
+
+      .sec { padding:28px 20px; }
+
+      .cards,
+      .sim-box {
+        grid-template-columns:1fr;
+      }
+
+      header.site-nav {
+        padding:14px 18px;
+      }
+
+      .nav-links {
+        gap:12px;
+      }
+
+      .top-contact {
+        padding:9px 16px;
+      }
+
+      .site-foot { padding:18px 20px; }
+    }
+
+    @media (max-width:420px) {
+      .row2 { grid-template-columns:1fr; }
+
+      .hero-actions .btn {
+        width:100%;
+      }
+
+      .kpi { padding:11px 7px; }
+
+      .kpi .num { font-size:1.45rem; }
+
+      .nav-links {
+        width:100%;
+        justify-content:space-between;
+      }
+
+      .nav-links .btn {
+        padding:9px 11px;
+      }
+
+      .visual-card .img-slot { min-height:180px; }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+
+      .anim-fade,
+      .card,
+      .btn,
+      .toast {
+        animation:none!important;
+        transition:none!important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="browser-bar">
+    <div class="demo-tag">
+      <span class="dot"></span>
+      <span>Studio Démo Interactif — Bernasol Afrique (Aperçu non officiel)</span>
+    </div>
+
+    <div class="bar-actions">
+      <button class="btn btn-ghost mobile-controls-toggle"
+              id="controlsToggle"
+              type="button"
+              aria-expanded="true"
+              aria-controls="studioControls">
+        Masquer les contrôles
+      </button>
+
+      <button class="btn btn-gold" id="replayBtn" type="button">
+        Rejouer la démo
+      </button>
+
+      <button class="btn btn-ghost" id="copyBriefBtn" type="button">
+        Copier le brief
+      </button>
+
+      <button class="btn btn-dark-outline" id="exportHtmlBtn" type="button">
+        Télécharger le brief .txt
+      </button>
+    </div>
+  </div>
+
+  <div class="studio-layout">
+
+    <aside class="sidebar" id="studioControls">
+      <h2>Contrôles Direction Artistique</h2>
+
+      <div class="field">
+        <label for="preset">Ambiance / Palette</label>
+        <select id="preset">
+          <option value="solar">Soleil architectural (Or &amp; Forêt)</option>
+          <option value="coastal">Petite Côte (Or &amp; Océan)</option>
+          <option value="b2b">Hôtellerie B2B (Or &amp; Anthracite)</option>
+        </select>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="accentColor">Accent</label>
+          <input id="accentColor" type="color" value="#c6973f">
+        </div>
+
+        <div class="field">
+          <label for="forestColor">Dominante</label>
+          <input id="forestColor" type="color" value="#1b4d3e">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="motionRange">Intensité animations</label>
+        <div class="range-wrap">
+          <input id="motionRange" type="range" min="0" max="100" value="70">
+          <span id="motionLabel" style="font-size:.78rem;min-width:44px;text-align:right">70%</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="heroInput">Titre Hero</label>
+        <input id="heroInput" type="text" value="L'énergie solaire sur mesure, de 1 kVA à 100+ kVA.">
+      </div>
+
+      <div class="field">
+        <label for="waNumber">Numéro WhatsApp (à valider)</label>
+        <input id="waNumber" type="text" inputmode="numeric" value="221771435858">
+      </div>
+
+      <div>
+        <h2>Audit rapide</h2>
+        <ul class="checklist">
+          <li>Logo propre + bandeau démo clair</li>
+          <li>Correction « En savoir plus » &amp; année</li>
+          <li>Simulateur kVA vers WhatsApp</li>
+          <li>Support reduced-motion</li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="site-frame anim-fade" id="siteFrame">
+
+      <div class="top-contact">
+        <span>Route de Saly · Ngaparou · Petite Côte · Sénégal</span>
+        <span id="topPhones">+221 33 958 55 58 · belapeyre@yahoo.fr (à confirmer)</span>
+      </div>
+
+      <header class="site-nav">
+        <a class="brand" href="#top" aria-label="Bernasol Afrique — Accueil">
+          <span class="logo-badge">BA</span>
+          <span>
+            <strong>Bernasol Afrique</strong>
+            <small>Solaire · Lithium · Eau</small>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="#solutions">Solutions</a>
+          <a href="#simulateur">Simulateur</a>
+          <a class="btn btn-gold" id="navWa" href="#" target="_blank" rel="noopener">
+            Devis WhatsApp ↗
+          </a>
+        </nav>
+      </header>
+
+      <main id="top">
+
+        <section class="hero">
+          <div>
+            <span class="pill">Distributeur officiel BSLBATT · Sénégal</span>
+
+            <h1 id="heroTitle">
+              L'énergie solaire sur mesure, de 1 kVA à 100+ kVA.
+            </h1>
+
+            <p>
+              Fini les coupures et variations de tension : étude, installation et maintenance pour villas, hôtels, pompage et piscines.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="#simulateur">
+                Calculer mon besoin
+              </a>
+
+              <a class="btn btn-dark-outline" href="#solutions">
+                Découvrir les solutions
+              </a>
+            </div>
+          </div>
+
+          <div class="visual-card">
+            <div class="img-slot">
+              Installation résidentielle &amp; tertiaire · Ngaparou
+            </div>
+
+            <div class="caption">
+              <span><strong>16+ ans</strong> d'expertise</span>
+              <span style="color:var(--forest);font-weight:700">BSLBATT Officiel</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="kpis" aria-label="Chiffres clés">
+          <div class="kpi">
+            <div class="num" data-val="16" data-suf="+">16+</div>
+            <div class="lbl">Années d'expérience</div>
+          </div>
+
+          <div class="kpi">
+            <div class="num" data-val="3000" data-suf="+">3000+</div>
+            <div class="lbl">Heures d'ensoleillement</div>
+          </div>
+
+          <div class="kpi">
+            <div class="num" data-val="2000" data-suf="+">2000+</div>
+            <div class="lbl">Installations solaires</div>
+          </div>
+
+          <div class="kpi">
+            <div class="num" data-val="1000" data-suf="+">1000+</div>
+            <div class="lbl">Clients satisfaits</div>
+          </div>
+        </section>
+
+        <section class="sec" id="solutions">
+          <div class="sec-head">
+            <div>
+              <span class="pill">Catalogue structuré</span>
+              <h2>Solutions Bernasol</h2>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Filtrer les solutions">
+              <button class="tab active"
+                      data-cat="all"
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      aria-controls="cardsGrid">
+                Tout
+              </button>
+
+              <button class="tab"
+                      data-cat="power"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="cardsGrid"
+                      tabindex="-1">
+                Énergie &amp; Stockage
+              </button>
+
+              <button class="tab"
+                      data-cat="water"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="cardsGrid"
+                      tabindex="-1">
+                Eau &amp; Piscine
+              </button>
+            </div>
+          </div>
+
+          <div class="cards" id="cardsGrid">
+
+            <article class="card anim-fade" data-cat="power">
+              <h3>Autoconsommation solaire</h3>
+              <p>Réduction des factures et protection contre sous-tension, surtension et microcoupures.</p>
+            </article>
+
+            <article class="card anim-fade" data-cat="power">
+              <h3>Batteries lithium BSLBATT</h3>
+              <p>Stockage fiable et durable pour résidences, commerces et sites critiques.</p>
+            </article>
+
+            <article class="card anim-fade" data-cat="power">
+              <h3>Secours &amp; continuité (1–100+ kVA)</h3>
+              <p>Dimensionnement sur mesure avec maintenance réactive sur la Petite Côte.</p>
+            </article>
+
+            <article class="card anim-fade" data-cat="water">
+              <h3>Pompage solaire</h3>
+              <p>Alimentation en eau autonome pour exploitations, jardins et terrains.</p>
+            </article>
+
+            <article class="card anim-fade" data-cat="water">
+              <h3>Chauffe-eau solaire</h3>
+              <p>Eau chaude sanitaire économique toute l'année.</p>
+            </article>
+
+            <article class="card anim-fade" data-cat="water">
+              <h3>Chauffage solaire de piscine</h3>
+              <p>Confort thermique prolongé pour villas, résidences et hôtels.</p>
+            </article>
+
+          </div>
+        </section>
+
+        <section class="sec" id="simulateur" style="padding-top:0">
+          <div class="sec-head">
+            <div>
+              <span class="pill">Conversion directe</span>
+              <h2>Simulateur express de devis</h2>
+            </div>
+          </div>
+
+          <div class="sim-box">
+            <div>
+              <div class="field">
+                <label for="profile">Type de projet</label>
+                <select id="profile">
+                  <option>Villa / Résidence</option>
+                  <option>Hôtel / Maison d'hôtes</option>
+                  <option>Entreprise / Commerce</option>
+                  <option>Pompage / Agriculture</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="kva">Puissance estimée</label>
+                <select id="kva">
+                  <option>1 à 5 kVA</option>
+                  <option selected>10 à 30 kVA</option>
+                  <option>50 à 100+ kVA</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="zone">Localité</label>
+                <input id="zone" type="text" value="Ngaparou">
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+                <a class="btn btn-gold"
+                   id="waSend"
+                   href="#"
+                   target="_blank"
+                   rel="noopener">
+                  Envoyer sur WhatsApp ↗
+                </a>
+
+                <button class="btn btn-forest" id="copyMsg" type="button">
+                  Copier le message
+                </button>
+              </div>
+            </div>
+
+            <div class="msg-card">
+              <div>
+                <span class="pill" style="margin-bottom:10px">Aperçu WhatsApp</span>
+                <pre id="msgPreview"></pre>
+              </div>
+
+              <small style="color:#b8c0b4">
+                Demande indicative — devis final validé après étude technique.
+              </small>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="site-foot">
+        <span>Bernasol Afrique (Démo) · Route de Saly, près de Soléa / Sen Lavage, Ngaparou</span>
+        <span>Coordonnées &amp; e-mail à confirmer avec l'équipe</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    Copié dans le presse-papiers
+  </div>
+
+  <script>
+    const root = document.documentElement;
+
+    const preset = document.getElementById('preset');
+    const accentColor = document.getElementById('accentColor');
+    const forestColor = document.getElementById('forestColor');
+    const motionRange = document.getElementById('motionRange');
+    const motionLabel = document.getElementById('motionLabel');
+    const heroInput = document.getElementById('heroInput');
+    const heroTitle = document.getElementById('heroTitle');
+    const waNumber = document.getElementById('waNumber');
+    const profile = document.getElementById('profile');
+    const kva = document.getElementById('kva');
+    const zone = document.getElementById('zone');
+    const msgPreview = document.getElementById('msgPreview');
+    const waSend = document.getElementById('waSend');
+    const navWa = document.getElementById('navWa');
+    const toast = document.getElementById('toast');
+    const controlsToggle = document.getElementById('controlsToggle');
+    const studioControls = document.getElementById('studioControls');
+
+    const presets = {
+      solar: {
+        accent:'#c6973f',
+        forest:'#1b4d3e'
+      },
+      coastal: {
+        accent:'#d49b35',
+        forest:'#0e5a6d'
+      },
+      b2b: {
+        accent:'#d4a84f',
+        forest:'#22282e'
+      }
+    };
+
+    let toastTimer = null;
+    let kpiAnimationId = null;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function applyMotion() {
+      const value = Number(motionRange.value);
+      const factor = value / 100;
+
+      motionLabel.textContent = value + '%';
+
+      root.style.setProperty(
+        '--motion-dur',
+        value === 0 ? '0s' : (0.15 + factor * 0.45).toFixed(2) + 's'
+      );
+
+      root.style.setProperty(
+        '--motion-y',
+        Math.round(factor * 18) + 'px'
+      );
+
+      root.style.setProperty(
+        '--motion-hover',
+        (-factor * 6).toFixed(1) + 'px'
+      );
+    }
+
+    function getCleanWhatsAppNumber() {
+      return (waNumber.value || '').replace(/\D/g, '');
+    }
+
+    function isValidWhatsAppNumber(number) {
+      return /^\d{8,15}$/.test(number);
+    }
+
+    function buildWhatsAppMessage() {
+      return `Bonjour Bernasol Afrique, je souhaite une étude solaire :
+• Projet : ${profile.value}
+• Puissance estimée : ${kva.value}
+• Zone : ${zone.value.trim() || 'Petite Côte'}`;
+    }
+
+    function syncAll() {
+      root.style.setProperty('--gold', accentColor.value);
+      root.style.setProperty('--forest', forestColor.value);
+
+      heroTitle.textContent =
+        heroInput.value.trim() || "L'énergie solaire sur mesure.";
+
+      const number = getCleanWhatsAppNumber();
+      const message = buildWhatsAppMessage();
+
+      msgPreview.textContent = message;
+
+      if (isValidWhatsAppNumber(number)) {
+        const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+
+        waSend.href = url;
+        navWa.href = url;
+
+        waSend.removeAttribute('aria-disabled');
+        navWa.removeAttribute('aria-disabled');
+      } else {
+        waSend.href = '#';
+        navWa.href = '#';
+
+        waSend.setAttribute('aria-disabled', 'true');
+        navWa.setAttribute('aria-disabled', 'true');
+      }
+    }
+
+    function animateKpis() {
+      if (kpiAnimationId) {
+        cancelAnimationFrame(kpiAnimationId);
+        kpiAnimationId = null;
+      }
+
+      const reduced =
+        Number(motionRange.value) === 0 ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const elements = document.querySelectorAll('.kpi .num');
+
+      if (reduced) {
+        elements.forEach(element => {
+          element.textContent =
+            element.dataset.val + (element.dataset.suf || '');
+        });
+        return;
+      }
+
+      const startTime = performance.now();
+      const duration = 750;
+
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        elements.forEach(element => {
+          const target = Number(element.dataset.val);
+          const suffix = element.dataset.suf || '';
+
+          element.textContent =
+            Math.round(target * eased) + suffix;
+        });
+
+        if (progress < 1) {
+          kpiAnimationId = requestAnimationFrame(step);
+        } else {
+          kpiAnimationId = null;
+        }
+      }
+
+      kpiAnimationId = requestAnimationFrame(step);
+    }
+
+    async function copyText(text, successMessage) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const textarea = document.createElement('textarea');
+
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          textarea.style.pointerEvents = 'none';
+
+          document.body.appendChild(textarea);
+          textarea.select();
+
+          const copied = document.execCommand('copy');
+          textarea.remove();
+
+          if (!copied) {
+            throw new Error('Copie impossible');
+          }
+        }
+
+        showToast(successMessage);
+      } catch (error) {
+        showToast('Copie impossible. Sélectionnez le texte manuellement.');
+      }
+    }
+
+    function buildBrief() {
+      return [
+        'BRIEF DÉMO — BERNASOL AFRIQUE',
+        `Ambiance : ${preset.options[preset.selectedIndex].text}`,
+        `Couleurs : accent ${accentColor.value} / dominante ${forestColor.value}`,
+        `Animations : ${motionRange.value}%`,
+        `Hero : ${heroInput.value}`,
+        `WhatsApp : +${getCleanWhatsAppNumber() || '221771435858'} (à confirmer)`
+      ].join('\n');
+    }
+
+    preset.addEventListener('change', () => {
+      const selectedPreset = presets[preset.value];
+
+      if (selectedPreset) {
+        accentColor.value = selectedPreset.accent;
+        forestColor.value = selectedPreset.forest;
+      }
+
+      syncAll();
+    });
+
+    [
+      accentColor,
+      forestColor,
+      heroInput,
+      waNumber,
+      profile,
+      kva,
+      zone
+    ].forEach(element => {
+      element.addEventListener('input', syncAll);
+      element.addEventListener('change', syncAll);
+    });
+
+    motionRange.addEventListener('input', applyMotion);
+
+    // Gestion des onglets et de la navigation au clavier.
+    const tabButtons = Array.from(document.querySelectorAll('.tab'));
+
+    function activateTab(button, moveFocus = false) {
+      const category = button.dataset.cat;
+
+      tabButtons.forEach(tab => {
+        const active = tab === button;
+
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+
+      document.querySelectorAll('#cardsGrid .card').forEach(card => {
+        const visible =
+          category === 'all' || card.dataset.cat === category;
+
+        card.hidden = !visible;
+      });
+
+      if (moveFocus) {
+        button.focus();
+      }
+    }
+
+    tabButtons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        activateTab(button);
+      });
+
+      button.addEventListener('keydown', event => {
+        let nextIndex = index;
+
+        if (event.key === 'ArrowRight') {
+          nextIndex = (index + 1) % tabButtons.length;
+        } else if (event.key === 'ArrowLeft') {
+          nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+        } else if (event.key === 'Home') {
+          nextIndex = 0;
+        } else if (event.key === 'End') {
+          nextIndex = tabButtons.length - 1;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+        activateTab(tabButtons[nextIndex], true);
+      });
+    });
+
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      document.querySelectorAll('.anim-fade').forEach(element => {
+        element.classList.remove('anim-fade');
+
+        // Force le navigateur à recalculer l'animation.
+        void element.offsetWidth;
+
+        element.classList.add('anim-fade');
+      });
+
+      animateKpis();
+      showToast('Animation rejouée');
+    });
+
+    document.getElementById('copyBriefBtn').addEventListener('click', () => {
+      copyText(buildBrief(), 'Brief copié');
+    });
+
+    document.getElementById('copyMsg').addEventListener('click', () => {
+      copyText(msgPreview.textContent, 'Message WhatsApp copié');
+    });
+
+    document.getElementById('exportHtmlBtn').addEventListener('click', () => {
+      const blob = new Blob(
+        [buildBrief()],
+        { type:'text/plain;charset=utf-8' }
+      );
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download = 'brief-bernasol-demo.txt';
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      showToast('Brief téléchargé');
+    });
+
+    // Vérification du numéro avant ouverture de WhatsApp.
+    [waSend, navWa].forEach(link => {
+      link.addEventListener('click', event => {
+        const number = getCleanWhatsAppNumber();
+
+        if (!isValidWhatsAppNumber(number)) {
+          event.preventDefault();
+          showToast('Vérifiez le numéro WhatsApp dans les contrôles.');
+        }
+      });
+    });
+
+    // Contrôles repliables sur mobile.
+    controlsToggle.addEventListener('click', () => {
+      const hidden = studioControls.classList.toggle('mobile-hidden');
+
+      controlsToggle.textContent =
+        hidden ? 'Afficher les contrôles' : 'Masquer les contrôles';
+
+      controlsToggle.setAttribute('aria-expanded', String(!hidden));
+    });
+
+    // Initialisation.
+    applyMotion();
+    syncAll();
+    animateKpis();
+  </script>
+
+</body>
+</html>
